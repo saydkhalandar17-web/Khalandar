@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated NEXORA AI user profile, 30-day trial and subscription state, usage counters, and theme/language preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "planTier": { "type": "string", "enum": ["TRIAL_30_DAY", "FREE", "BASIC", "PRO", "PREMIUM", "BUSINESS"] },
+        "subscriptionStatus": { "type": "string", "enum": ["trial_active", "active", "expired", "cancelled"] },
+        "trialStartEpochMs": { "type": "integer" },
+        "trialEndEpochMs": { "type": "integer" },
+        "planExpiryEpochMs": { "type": "integer" },
+        "billingCycle": { "type": "string", "enum": ["monthly", "yearly", "trial", "free"] },
+        "cancelledAtEpochMs": { "type": "integer" },
+        "aiRequestsCount": { "type": "integer" },
+        "tokensEstimate": { "type": "integer" },
+        "preferredLanguage": { "type": "string" },
+        "darkTheme": { "type": "boolean" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "planTier",
+        "subscriptionStatus",
+        "trialStartEpochMs",
+        "trialEndEpochMs",
+        "aiRequestsCount",
+        "tokensEstimate",
+        "preferredLanguage",
+        "darkTheme",
+        "accountStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Saved conversation thread across AI Chat, Coding, Voice, Document, Image, or Translation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "mode": { "type": "string", "enum": ["CHAT", "CODING", "VOICE", "DOCUMENT", "IMAGE", "TRANSLATE"] },
+        "language": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "mode", "language", "lastMessagePreview", "messageCount", "pinned", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a user's saved chat session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "mode": { "type": "string", "enum": ["CHAT", "CODING", "VOICE", "DOCUMENT", "IMAGE", "TRANSLATE"] },
+        "language": { "type": "string" },
+        "codeLanguage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "mode", "language", "createdAt"]
+    },
+    "BillingRecord": {
+      "title": "BillingRecord",
+      "description": "User subscription and trial billing history entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planTier": { "type": "string", "enum": ["TRIAL_30_DAY", "FREE", "BASIC", "PRO", "PREMIUM", "BUSINESS"] },
+        "amountInr": { "type": "integer" },
+        "currency": { "type": "string", "enum": ["INR", "USD"] },
+        "status": { "type": "string", "enum": ["trial_activated", "free_active", "admin_granted", "cancelled"] },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planTier", "amountInr", "currency", "status", "description", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Support or subscription request ticket reviewed by Admin Khalandar.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "userName", "subject", "message", "category", "status", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Global platform announcement published by NEXORA AI admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "priority": { "type": "string", "enum": ["info", "feature", "maintenance"] },
+        "active": { "type": "boolean" },
+        "authorEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "priority", "active", "authorEmail", "createdAt", "updatedAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Global configurable subscription pricing and feature toggles controlled by Admin Khalandar.",
+      "type": "object",
+      "properties": {
+        "basicPriceInr": { "type": "integer" },
+        "proPriceInr": { "type": "integer" },
+        "premiumPriceInr": { "type": "integer" },
+        "businessPriceInr": { "type": "integer" },
+        "trialDays": { "type": "integer" },
+        "voiceEnabled": { "type": "boolean" },
+        "imageGenEnabled": { "type": "boolean" },
+        "codingCenterEnabled": { "type": "boolean" },
+        "documentToolsEnabled": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "basicPriceInr",
+        "proPriceInr",
+        "premiumPriceInr",
+        "businessPriceInr",
+        "trialDays",
+        "voiceEnabled",
+        "imageGenEnabled",
+        "codingCenterEnabled",
+        "documentToolsEnabled",
+        "maintenanceMode",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "ErrorLogEntry": {
+      "title": "ErrorLogEntry",
+      "description": "Client diagnostic error log for admin error monitoring.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "screen": { "type": "string" },
+        "errorMessage": { "type": "string" },
+        "severity": { "type": "string", "enum": ["warning", "error"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "screen", "errorMessage", "severity", "createdAt"]
+    },
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Authorized NEXORA AI administrator role document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "admin"] },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "grantedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, subscription plan, and usage telemetry isolated by userId."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Saved AI conversation sessions owned by userId."
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a user's saved AI conversation."
+    },
+    "/users/{userId}/billing_history/{recordId}": {
+      "schema": { "$ref": "#/entities/BillingRecord" },
+      "description": "Subscription and trial billing records owned by userId."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "User support and upgrade requests."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Platform announcements managed by Admin Khalandar."
+    },
+    "/platform_config/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Global platform pricing and feature flags."
+    },
+    "/app_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ErrorLogEntry" },
+      "description": "Application error monitoring logs."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Admin role permissions registry managed by Founder Khalandar."
+    }
+  }
+}

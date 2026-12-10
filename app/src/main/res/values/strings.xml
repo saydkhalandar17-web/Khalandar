@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">NEXORA AI</string>
+    <string name="brand_tagline">ONE PLATFORM. MULTIPLE AI CAPABILITIES. WORLDWIDE ACCESS.</string>
+    <string name="founder_credit">Founded &amp; Owned by Khalandar</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="trial_banner_title">30-Day Free Trial Included</string>
+    <string name="mic_permission_rationale">Microphone access enables real-time Voice Assistant and multilingual voice translation.</string>
+</resources>
